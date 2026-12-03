@@ -35,7 +35,7 @@ export async function extractPlaces(caption: string): Promise<ExtractedPlace[]> 
   if (!text) return [];
 
   const response = await getClient().messages.parse({
-    model: process.env.EXTRACT_MODEL ?? "claude-opus-5-5",
+    model: process.env.EXTRACT_MODEL ?? "claude-haiku-5-5",
     max_tokens: 4000,
     output_config: { effort: "low", format: zodOutputFormat(ExtractionSchema) },
     system: SYSTEM,

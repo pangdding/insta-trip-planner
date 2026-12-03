@@ -9,10 +9,10 @@ export default async function TripPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ days?: string }>;
+  searchParams: Promise<{ days?: string; redo?: string }>;
 }) {
   const { id } = await params;
-  const { days: daysParam } = await searchParams;
+  const { days: daysParam, redo } = await searchParams;
   const trip = getTrip(id);
   if (!trip || !trip.places.length) {
     return (
@@ -23,7 +23,7 @@ export default async function TripPage({
     );
   }
   const days = Math.min(7, Math.max(1, Number(daysParam) || 2));
-  const itinerary = await planTripCached(trip.id, trip.places, days);
+  const itinerary = await planTripCached(trip.id, trip.places, days, { redo: redo === "1" });
 
   return (
     <main>
@@ -37,6 +37,9 @@ export default async function TripPage({
         ))}
       </p>
       <ItineraryView itinerary={itinerary} places={trip.places} />
+      <p className="row">
+        <a href={`?days=${days}&redo=1`}>마음에 안 들면 다시 짜줘</a>
+      </p>
     </main>
   );
 }

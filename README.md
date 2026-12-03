@@ -51,4 +51,4 @@ Meta 앱 설정에서 웹훅 콜백 URL을 `https://<배포 주소>/api/instagra
 
 - 동선 초안은 AI 없이 계산하고, AI는 다듬기와 요약에만 씁니다.
 - `/trip/[id]`는 같은 장소·일수면 AI를 다시 부르지 않습니다.
-- 모델은 `EXTRACT_MODEL`, `ROUTE_MODEL` 환경변수로 바꿀 수 있습니다. 기본값은 `claude-opus-5-5`이고, 비용을 줄이려면 `claude-haiku-5-5`로 바꿔 정확도를 비교해 보세요.
+- 기본 모델은 `claude-haiku-5-5`(`EXTRACT_MODEL`, `ROUTE_MODEL`)이고, 여행 페이지에서 "다시 짜줘"를 누를 때만 `claude-opus-5-5`(`REROUTE_MODEL`)를 씁니다. 정확도가 부족하면 환경변수로 바꿔 비교하세요.

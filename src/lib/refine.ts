@@ -51,7 +51,11 @@ export function reconcile(draft: Itinerary, aiDays: { day: number; place_ids: st
 }
 
 /** 초안 동선을 AI가 식사 흐름 중심으로 다듬고 하루 요약을 붙인다. 실패하면 초안을 그대로 돌려준다. */
-export async function refineItinerary(places: Place[], draft: Itinerary): Promise<Itinerary> {
+export async function refineItinerary(
+  places: Place[],
+  draft: Itinerary,
+  model: string = process.env.ROUTE_MODEL ?? "claude-haiku-5-5",
+): Promise<Itinerary> {
   if (!draft.days.length) return draft;
   const byId = new Map(places.map((p) => [p.id, p]));
   const lines = draft.days.map(
@@ -67,7 +71,7 @@ export async function refineItinerary(places: Place[], draft: Itinerary): Promis
 
   try {
     const response = await getClient().messages.parse({
-      model: process.env.ROUTE_MODEL ?? "claude-opus-5-5",
+      model,
       max_tokens: 4000,
       output_config: { effort: "low", format: zodOutputFormat(RefineSchema) },
       system: SYSTEM,
